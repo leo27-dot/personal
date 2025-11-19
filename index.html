@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>奴浩然 · 社交介绍主页</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.6;
+            color: #222;
+            background: #f5f5f7;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(245,245,247,0.9);
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.6rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+        nav ul {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+            font-size: 0.95rem;
+        }
+        nav a {
+            padding: 0.3rem 0.6rem;
+            border-radius: 999px;
+            transition: background 0.2s, color 0.2s, transform 0.1s;
+        }
+        nav a:hover {
+            background: #111827;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 3rem;
+        }
+        section {
+            padding: 3rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        section:last-of-type {
+            border-bottom: none;
+        }
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: #6b7280;
+            margin-bottom: 1.8rem;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .hero-title {
+            font-size: clamp(2.1rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .hero-title span { color: #2563eb; }
+        .hero-desc {
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+        }
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero-tag {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.7rem;
+            background: #e5f0ff;
+            border-radius: 999px;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .btn-primary {
+            padding: 0.5rem 1.2rem;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            background: #111827;
+            color: #fff;
+            transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+        }
+        .btn-primary:hover {
+            background: #000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            padding: 0.5rem 1.2rem;
+            border-radius: 999px;
+            border: 1px solid #d1d5db;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background 0.2s, border-color 0.2s, transform 0.1s;
+        }
+        .btn-secondary:hover {
+            background: #e5e7eb;
+            border-color: #9ca3af;
+            transform: translateY(-1px);
+        }
+        .hero-card {
+            background: #ffffff;
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+            border: 1px solid #e5e7eb;
+        }
+        .hero-avatar {
+            width: 68px;
+            height: 68px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .hero-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+        .hero-card p {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 0.8rem;
+        }
+        .hero-meta {
+            font-size: 0.8rem;
+            color: #9ca3af;
+            border-top: 1px dashed #e5e7eb;
+            padding-top: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+            gap: 2rem;
+        }
+        .about-text p {
+            margin-bottom: 0.7rem;
+            color: #374151;
+            font-size: 0.96rem;
+        }
+        .about-list {
+            list-style: none;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+        .about-list li {
+            padding: 0.35rem 0;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 1.2rem 1.3rem;
+            box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transition: transform 0.15s, box-shadow 0.15s, border-color 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(15,23,42,0.15);
+            border-color: #cbd5f5;
+        }
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .card-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            margin-top: 0.2rem;
+        }
+        .card-desc {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+        .card-meta {
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin-top: auto;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 2rem;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        label {
+            font-size: 0.85rem;
+            color: #4b5563;
+        }
+        input,
+        textarea {
+            margin-top: 0.25rem;
+            padding: 0.5rem 0.7rem;
+            border-radius: 0.6rem;
+            border: 1px solid #d1d5db;
+            font-size: 0.9rem;
+            font-family: inherit;
+            resize: vertical;
+        }
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 1px rgba(37,99,235,0.2);
+        }
+        textarea { min-height: 120px; }
+        .contact-info {
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+        .contact-info p { margin-bottom: 0.7rem; }
+        .contact-info a { color: #2563eb; }
+
+        footer {
+            border-top: 1px solid #e5e7eb;
+            padding: 1rem 1rem 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 768px) {
+            .hero,
+            .about-grid,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero { gap: 1.8rem; }
+            main { padding-top: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="nav-container">
+        <div class="logo">NU HAORAN</div>
+        <nav>
+            <ul>
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#vibes">日常状态</a></li>
+                <li><a href="#contact">社交方式</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section id="home">
+        <div class="hero">
+            <div>
+                <h1 class="hero-title">
+                    你好，我是 <span>奴浩然</span><br />一个暂时无业、但还没放弃思考的人
+                </h1>
+                <p class="hero-desc">
+                    目前身份：<b>无业游民</b>。  
+                    没有光鲜履历，也没有精英人设，只是在认真体验人生的低潮期，顺便观察世界、吐槽生活、偶尔自嘲几句。
+                </p>
+                <div class="hero-tags">
+                    <span class="hero-tag">无业游民</span>
+                    <span class="hero-tag">互联网废物美学</span>
+                    <span class="hero-tag">社交半退休</span>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="scrollToSection('about')">先了解一下我</button>
+                    <button class="btn-secondary" onclick="scrollToSection('contact')">想加个好友</button>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-avatar">奴</div>
+                <h3>个人状态小卡片</h3>
+                <p>自我定位：无业游民 / 全职摸鱼选手 / 偶尔认真生活观察员。</p>
+                <p>
+                    爱好很杂，核心特点是：<b>能自己解决的都自己解决</b>，
+                    包括情绪管理、精神内耗，以及一些你懂我也懂的不明说的爱好。
+                </p>
+                <div class="hero-meta">
+                    ✦ 当前坐标：地球某个角落，在线偏夜猫子<br />
+                    ✦ 兴趣：发呆、乱想、看人、看自己、刷手机<br />
+                    ✦ 社交态度：不主动也不拒绝，缘分随缘
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about">
+        <h2 class="section-title">关于我</h2>
+        <p class="section-subtitle">一些写给陌生人看的基本信息，帮你判断要不要继续往下翻。</p>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    你好，我是 <b>奴浩然</b>。目前的标签比较简单粗暴：<b>无业游民</b>。
+                    没有稳定工作，没有完美人设，在“人生加载中”的阶段原地打转。
+                </p>
+                <p>
+                    生活节奏比较散：有时候会突然对某个话题上头，
+                    一口气看一堆资料；有时候则彻底摆烂，一天只和手机深度交流。
+                </p>
+                <p>
+                    对世界的期待不算高，但对自己仍然有一点点要求：
+                    至少要保持一点清醒、一点幽默感，和一点面对现实的勇气。
+                </p>
+                <p>
+                    如果你也正处于迷茫、失业、过渡期，或者单纯只是无聊路过，
+                    那我们算是同频路人，有缘可以多说两句。
+                </p>
+            </div>
+            <ul class="about-list">
+                <li>· 身份：无业游民 / 间歇性理想主义者</li>
+                <li>· 心情：在自嘲和自救之间来回横跳</li>
+                <li>· 爱好：刷手机、胡思乱想、和自己对话</li>
+                <li>· 社交：回复慢，不是讨厌你，只是懒</li>
+                <li>· 关键词：丧 / 清醒 / 犯懒 / 偶尔还有点温柔</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 日常状态 / vibe -->
+    <section id="vibes">
+        <h2 class="section-title">日常状态 & 小习惯</h2>
+        <p class="section-subtitle">不算优点也不算缺点，只是一些生活上的真实设定。</p>
+
+        <div class="cards">
+            <article class="card">
+                <div>
+                    <div class="card-title">作息：夜行性生物</div>
+                    <span class="card-tag">熬夜选手</span>
+                </div>
+                <p class="card-desc">
+                    白天容易假死，晚上精神复活。很多认真想事情的时刻，基本都在深夜自习室（或者床上翻来覆去）完成。
+                </p>
+                <div class="card-meta">
+                    · 高活跃时段：23:00 – 03:00
+                </div>
+            </article>
+
+            <article class="card">
+                <div>
+                    <div class="card-title">爱好：一个人的娱乐艺术</div>
+                    <span class="card-tag">你懂的系列</span>
+                </div>
+                <p class="card-desc">
+                    对“一个人如何把时间打发掉”有丰富经验。擅长自我消化情绪、自我安慰、自我娱乐，
+                    具体细节不展开写，见面可以用暗号交流。
+                </p>
+                <div class="card-meta">
+                    · 特点：尺度自知、分寸自控、不打扰别人
+                </div>
+            </article>
+
+            <article class="card">
+                <div>
+                    <div class="card-title">社交：慢热型路人甲</div>
+                    <span class="card-tag">低功率社交</span>
+                </div>
+                <p class="card-desc">
+                    不擅长热场，也不擅长寒暄。更喜欢一对一聊天、深度一点的交流，  
+                    比如聊迷茫、聊废柴、聊“为什么要这么活着”之类的话题。
+                </p>
+                <div class="card-meta">
+                    · 概率事件：会突然消失，但也会突然出现
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 联系 / 社交方式 -->
+    <section id="contact">
+        <h2 class="section-title">社交方式</h2>
+        <p class="section-subtitle">
+            如果你看完还想认识一下这个无业游民，可以用下面任意一种方式丢个消息。
+            不保证秒回，但会尽量认真看完。
+        </p>
+
+        <div class="contact-wrapper">
+            <form onsubmit="handleSubmit(event)">
+                <div>
+                    <label>怎么称呼你？
+                        <input type="text" name="name" placeholder="写个网名就行" required />
+                    </label>
+                </div>
+                <div>
+                    <label>你的联系方式
+                        <input type="text" name="contact" placeholder="例如：微信号 / Telegram / 邮箱" required />
+                    </label>
+                </div>
+                <div>
+                    <label>想说点什么
+                        <textarea name="message" placeholder="随便说：你是谁、为什么想加我、想聊点什么。"></textarea>
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">提交（示意，不会真的发）</button>
+            </form>
+
+            <div class="contact-info">
+                <p>目前比较常看的渠道（你可以自己改成真实的）：</p>
+                <p>📧 邮箱：<a href="mailto:placeholder@example.com">placeholder@example.com</a></p>
+                <p>💬 微信：<b>自己改成你的微信号</b></p>
+                <p>📸 其他社交：可以写 QQ、Telegram、微博、INS 等</p>
+                <p style="margin-top:1rem;font-size:0.8rem;color:#9ca3af;">
+                    提示：页面上的表单只是展示，不会真的给我发消息。<br />
+                    如果你要真用它收集信息，可以后面再接个简易后端或者用第三方表单服务。
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © <span id="year"></span> 奴浩然 · 无业游民的在线名片
+</footer>
+
+<script>
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }
+
+    function handleSubmit(e) {
+        e.preventDefault();
+        alert("这是一个静态示意表单，不会真实提交。\n如果你要收集信息，可以之后接后端或改成跳转你的微信/社交链接。");
+        e.target.reset();
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
